@@ -7,23 +7,18 @@ IF(NOT CMAKE_BUILD_TYPE)
 ENDIF(NOT CMAKE_BUILD_TYPE)
 
 
-set(${PROJECT_NAME}_CATKIN_DEPS
-)
-
-find_package(catkin REQUIRED COMPONENTS ${${PROJECT_NAME}_CATKIN_DEPS})
-
-set(${PROJECT_NAME}_INCLUDE_EXPORTS
-  include
-)
+find_package(catkin REQUIRED)
+find_package(Boost REQUIRED COMPONENTS thread system)
 
 catkin_package(
-  INCLUDE_DIRS ${${PROJECT_NAME}_INCLUDE_EXPORTS}
-  LIBRARIES ${PROJECT_NAME}
+  INCLUDE_DIRS include ${Boost_INCLUDE_DIRS}
+  LIBRARIES ${PROJECT_NAME} ${Boost_LIBRARIES}
   CATKIN_DEPENDS ${${PROJECT_NAME}_CATKIN_DEPS}
 )
 include_directories(
   ${catkin_INCLUDE_DIRS}
-  ${${PROJECT_NAME}_INCLUDE_EXPORTS}
+  ${Boost_INCLUDE_DIRS}
+  include
 )
 
 add_library(${PROJECT_NAME}
