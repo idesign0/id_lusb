@@ -13,7 +13,6 @@ find_package(Boost REQUIRED COMPONENTS thread system)
 catkin_package(
   INCLUDE_DIRS include ${Boost_INCLUDE_DIRS}
   LIBRARIES ${PROJECT_NAME} ${Boost_LIBRARIES}
-  CATKIN_DEPENDS ${${PROJECT_NAME}_CATKIN_DEPS}
 )
 include_directories(
   ${catkin_INCLUDE_DIRS}
