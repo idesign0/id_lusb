@@ -12,7 +12,7 @@ find_package(Boost REQUIRED COMPONENTS thread system)
 
 catkin_package(
   INCLUDE_DIRS include ${Boost_INCLUDE_DIRS}
-  LIBRARIES ${PROJECT_NAME} ${Boost_LIBRARIES}
+  LIBRARIES ${PROJECT_NAME}
 )
 include_directories(
   ${catkin_INCLUDE_DIRS}
@@ -25,6 +25,7 @@ add_library(${PROJECT_NAME}
 )
 target_link_libraries(${PROJECT_NAME}
   ${catkin_LIBRARIES}
+  ${Boost_LIBRARIES}
   usb-1.0
 )
 
