@@ -1,12 +1,6 @@
 cmake_minimum_required(VERSION 2.8.3)
 project(lusb)
 
-# set default build type
-IF(NOT CMAKE_BUILD_TYPE)
-  SET(CMAKE_BUILD_TYPE Release)
-ENDIF(NOT CMAKE_BUILD_TYPE)
-
-
 find_package(catkin REQUIRED)
 find_package(Boost REQUIRED COMPONENTS thread system)
 
