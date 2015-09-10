@@ -6,16 +6,17 @@
 #include <boost/function.hpp>
 #include <boost/thread.hpp>
 
-#include <libusb-1.0/libusb.h>
+struct libusb_device_handle;
+struct libusb_context;
 
 namespace lusb
 {
 
 struct UsbDeviceException : public std::runtime_error
 {
-  libusb_error error_code;
+  int error_code_;
   UsbDeviceException(int code, const char* msg) :
-      std::runtime_error(msg), error_code((libusb_error)code)
+      std::runtime_error(msg), error_code_(code)
   {
   }
 };
@@ -23,16 +24,16 @@ struct UsbDeviceException : public std::runtime_error
 class UsbDevice
 {
 public:
-  UsbDevice(unsigned short vid, unsigned short pid, unsigned char mi);
-  UsbDevice(unsigned short vid, unsigned short pid);
+  UsbDevice(uint16_t vid, uint16_t pid, uint8_t mi);
+  UsbDevice(uint16_t vid, uint16_t pid);
   UsbDevice();
   ~UsbDevice();
 
-  void setDevceIds(unsigned short vid, unsigned short pid, unsigned char mi);
+  void setDevceIds(uint16_t vid, uint16_t pid, uint8_t mi);
   bool open();
   void close();
 
-  bool isOpen() const;
+  bool isOpen() const { return open_; }
 
   bool bulkWrite(const void * data, int size, unsigned char endpoint, int timeout);
   int bulkRead(void * data, int size, unsigned char endpoint, int timeout);
@@ -46,8 +47,8 @@ public:
   void stopInterruptReadThread(unsigned char endpoint);
 
   bool throw_errors_;
-  libusb_error getLastError(std::string &str) const;
-  void setDebugLevel(unsigned char level);
+  int getLastError(std::string &str) const;
+  void setDebugLevel(uint8_t level);
 
 private:
   bool handleError(int err);
@@ -58,12 +59,12 @@ private:
   void bulkReadThread(Callback callback, unsigned char endpoint);
   void interruptReadThread(Callback callback, unsigned char endpoint);
 
-  libusb_error error_code_;
+  int error_code_;
   std::string error_str_;
 
-  unsigned short vid_;
-  unsigned short pid_;
-  unsigned char mi_;
+  uint16_t vid_;
+  uint16_t pid_;
+  uint8_t mi_;
   bool open_;
   libusb_device_handle *libusb_handle_;
   libusb_context *ctx_;

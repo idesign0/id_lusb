@@ -1,4 +1,5 @@
 #include "lusb/UsbDevice.h"
+#include <libusb-1.0/libusb.h>
 
 using namespace std;
 
@@ -46,12 +47,12 @@ void UsbDevice::throwError(int err)
     throw lusb::UsbDeviceException((libusb_error)err, error_str_.c_str());
   }
 }
-libusb_error UsbDevice::getLastError(std::string &str) const
+int UsbDevice::getLastError(std::string &str) const
 {
   str = error_str_;
   return error_code_;
 }
-void UsbDevice::setDebugLevel(unsigned char level)
+void UsbDevice::setDebugLevel(uint8_t level)
 {
   if (level > LIBUSB_LOG_LEVEL_DEBUG) {
     level = LIBUSB_LOG_LEVEL_DEBUG;
@@ -71,12 +72,12 @@ void UsbDevice::init()
   libusb_set_debug(ctx_, LIBUSB_LOG_LEVEL_NONE);
 }
 
-UsbDevice::UsbDevice(unsigned short vid, unsigned short pid, unsigned char mi)
+UsbDevice::UsbDevice(uint16_t vid, uint16_t pid, uint8_t mi)
 {
   init();
   setDevceIds(vid, pid, mi);
 }
-UsbDevice::UsbDevice(unsigned short vid, unsigned short pid)
+UsbDevice::UsbDevice(uint16_t vid, uint16_t pid)
 {
   init();
   setDevceIds(vid, pid, 0x00);
@@ -91,10 +92,11 @@ UsbDevice::~UsbDevice()
   close();
   if (ctx_) {
     libusb_exit(ctx_);
+    ctx_ = NULL;
   }
 }
 
-void UsbDevice::setDevceIds(unsigned short vid, unsigned short pid, unsigned char mi)
+void UsbDevice::setDevceIds(uint16_t vid, uint16_t pid, uint8_t mi)
 {
   pid_ = pid;
   vid_ = vid;
@@ -154,11 +156,6 @@ void UsbDevice::closeDevice()
     }
   }
   libusb_handle_ = NULL;
-}
-
-bool UsbDevice::isOpen() const
-{
-  return open_;
 }
 
 bool UsbDevice::bulkWrite(const void * data, int size, unsigned char endpoint, int timeout)
