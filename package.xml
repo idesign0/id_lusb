@@ -1,15 +1,17 @@
 <?xml version="1.0"?>
 <package>
   <name>lusb</name>
-  <version>1.0.2</version>
+  <version>1.0.3</version>
   <description>
     Library for interfacing to USB devices
   </description>
 
-  <maintainer email="khallenbeck@dataspeedinc.com">Kevin Hallenbeck</maintainer>
-  <author email="khallenbeck@dataspeedinc.com">Kevin Hallenbeck</author>
-
-  <license>Proprietary</license>
+  <license>BSD</license>
+  <author>Dataspeed Inc.</author>
+  <maintainer email="khallenbeck@dataspeedinc.com">Dataspeed Inc.</maintainer>
+  <url type="website">http://dataspeedinc.com</url>
+  <url type="repository">https://bitbucket.org/dataspeedinc/lusb</url>
+  <url type="bugtracker">https://bitbucket.org/dataspeedinc/lusb/issues</url>
 
   <buildtool_depend>catkin</buildtool_depend>
 
