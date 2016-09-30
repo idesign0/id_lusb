@@ -2,8 +2,8 @@
 Changelog for package lusb
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+1.0.5 (2016-09-30)
+------------------
 * Export boost libraries
 * Contributors: Kevin Hallenbeck
 
