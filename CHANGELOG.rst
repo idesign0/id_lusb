@@ -2,8 +2,8 @@
 Changelog for package lusb
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+1.0.6 (2016-10-07)
+------------------
 * Added boost system library dependency
 * Contributors: Kevin Hallenbeck
 
