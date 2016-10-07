@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 2.8.3)
 project(lusb)
 
 find_package(catkin REQUIRED)
-find_package(Boost REQUIRED COMPONENTS thread)
+find_package(Boost REQUIRED COMPONENTS thread system)
 
 catkin_package(
   INCLUDE_DIRS include ${Boost_INCLUDE_DIRS}
