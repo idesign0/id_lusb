@@ -63,11 +63,41 @@ public:
   UsbDevice();
   ~UsbDevice();
 
+  class Location {
+  public:
+    Location() : loc(0) {}
+    Location(uint8_t _bus, uint8_t _port = 0, uint8_t _addr = 0) : loc(0) {
+      bus = _bus;
+      addr = _addr;
+      port = _port;
+    }
+    static bool match(const Location& a, const Location& b) {
+      // Equal to each other or zero
+      return !((a.bus  && b.bus  && (a.bus  != b.bus )) ||
+               (a.addr && b.addr && (a.addr != b.addr)) ||
+               (a.port && b.port && (a.port != b.port)));
+    }
+    bool match(const Location& other) const {
+      return match(*this, other);
+    }
+    union { // Zero for don't care
+      uint32_t loc;
+      struct {
+        uint8_t bus;  // Bus number
+        uint8_t addr; // Address, unique for each bus, new on reconnect
+        uint8_t port; // Port on parent hub, not unique for each bus
+        uint8_t :8;
+      };
+    };
+  };
+  static void listDevices(uint16_t vid, uint16_t pid, std::vector<Location> &list);
+
   void setDevceIds(uint16_t vid, uint16_t pid, uint8_t mi);
-  bool open();
+  bool open(const Location &location = Location());
   void close();
 
   bool isOpen() const { return open_; }
+  Location getLocation() const { return location_; }
 
   bool bulkWrite(const void * data, int size, unsigned char endpoint, int timeout);
   int bulkRead(void * data, int size, unsigned char endpoint, int timeout);
@@ -100,6 +130,7 @@ private:
   uint16_t pid_;
   uint8_t mi_;
   bool open_;
+  Location location_;
   libusb_device_handle *libusb_handle_;
   libusb_context *ctx_;
   boost::thread bulk_threads_[128];

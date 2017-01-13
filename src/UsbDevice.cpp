@@ -40,6 +40,12 @@ using namespace std;
 namespace lusb
 {
 
+static inline UsbDevice::Location locationFromLibUsbDevice(libusb_device *dev) {
+  return UsbDevice::Location(libusb_get_bus_number(dev),
+                             libusb_get_port_number(dev),
+                             libusb_get_device_address(dev));
+}
+
 bool UsbDevice::handleError(int err)
 {
   bool success;
@@ -97,6 +103,7 @@ void UsbDevice::setDebugLevel(uint8_t level)
 void UsbDevice::init()
 {
   open_ = false;
+  location_ = Location();
   libusb_handle_ = NULL;
   throw_errors_ = false;
   memset(bulk_threads_enable_, 0x00, sizeof(bulk_threads_enable_));
@@ -137,7 +144,33 @@ void UsbDevice::setDevceIds(uint16_t vid, uint16_t pid, uint8_t mi)
   mi_ = mi;
 }
 
-bool UsbDevice::open()
+void UsbDevice::listDevices(uint16_t vid, uint16_t pid, std::vector<Location> &vec)
+{
+  vec.clear();
+
+  libusb_context *ctx = NULL;
+  libusb_init(&ctx);
+  libusb_set_debug(ctx, LIBUSB_LOG_LEVEL_NONE);
+
+  libusb_device **list;
+  ssize_t cnt = libusb_get_device_list(ctx, &list);
+  if (cnt > 0) {
+    for (ssize_t i = 0; i < cnt; i++) {
+      libusb_device *device = list[i];
+      struct libusb_device_descriptor desc;
+      if (libusb_get_device_descriptor(device, &desc) == LIBUSB_SUCCESS) {
+        if ((!vid || vid == desc.idVendor) && (!pid || pid == desc.idProduct)) {
+          vec.push_back(locationFromLibUsbDevice(device));
+        }
+      }
+    }
+  }
+  libusb_free_device_list(list, 1);
+
+  libusb_exit(ctx);
+}
+
+bool UsbDevice::open(const Location &location)
 {
   closeDevice();
 
@@ -149,18 +182,22 @@ bool UsbDevice::open()
       libusb_device *device = list[i];
       struct libusb_device_descriptor desc;
       if (libusb_get_device_descriptor(device, &desc) == LIBUSB_SUCCESS) {
-        if (desc.idVendor == vid_ && desc.idProduct == pid_) {
-          libusb_device_handle *handle;
-          if (libusb_open(device, &handle) == LIBUSB_SUCCESS) {
-            if (libusb_kernel_driver_active(handle, mi_) == 1) {
-              libusb_detach_kernel_driver(handle, mi_);
+        if ((!vid_ || vid_ == desc.idVendor) && (!pid_ || pid_ == desc.idProduct)) {
+          Location loc = locationFromLibUsbDevice(device);
+          if (location.match(loc)) {
+            libusb_device_handle *handle;
+            if (libusb_open(device, &handle) == LIBUSB_SUCCESS) {
+              if (libusb_kernel_driver_active(handle, mi_) == 1) {
+                libusb_detach_kernel_driver(handle, mi_);
+              }
+              if (libusb_claim_interface(handle, mi_) == LIBUSB_SUCCESS) {
+                location_ = loc;
+                libusb_handle_ = handle;
+                open_ = true;
+                break;
+              }
+              libusb_close(handle);
             }
-            if (libusb_claim_interface(handle, mi_) == LIBUSB_SUCCESS) {
-              libusb_handle_ = handle;
-              open_ = true;
-              break;
-            }
-            libusb_close(handle);
           }
         }
       }
