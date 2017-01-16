@@ -80,6 +80,24 @@ public:
     bool match(const Location& other) const {
       return match(*this, other);
     }
+    bool operator==(const Location& other) const {
+      return loc == other.loc;
+    }
+    bool operator!=(const Location& other) const {
+      return loc != other.loc;
+    }
+    bool operator<(const Location& other) const {
+      return loc < other.loc;
+    }
+    bool operator>(const Location& other) const {
+      return loc > other.loc;
+    }
+    bool operator<=(const Location& other) const {
+      return loc <= other.loc;
+    }
+    bool operator>=(const Location& other) const {
+      return loc >= other.loc;
+    }
     union { // Zero for don't care
       uint32_t loc;
       struct {
