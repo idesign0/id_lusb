@@ -2,8 +2,8 @@
 Changelog for package lusb
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+1.0.7 (2017-01-24)
+------------------
 * Added option to open a specific device based on location. Previously, only the first device could be opened.
 * Contributors: Kevin Hallenbeck
 
