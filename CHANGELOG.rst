@@ -2,6 +2,11 @@
 Changelog for package lusb
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Added option to open a specific device based on location. Previously, only the first device could be opened.
+* Contributors: Kevin Hallenbeck
+
 1.0.6 (2016-10-07)
 ------------------
 * Added boost system library dependency
