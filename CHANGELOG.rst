@@ -2,6 +2,12 @@
 Changelog for package lusb
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Updated package.xml format to version 2
+* Add boost as dependency in package.xml
+* Contributors: Kevin Hallenbeck, P. J. Reed
+
 1.0.7 (2017-01-24)
 ------------------
 * Added option to open a specific device based on location. Previously, only the first device could be opened.
