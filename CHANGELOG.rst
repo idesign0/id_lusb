@@ -2,8 +2,8 @@
 Changelog for package lusb
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+1.0.8 (2017-04-25)
+------------------
 * Updated package.xml format to version 2
 * Add boost as dependency in package.xml
 * Contributors: Kevin Hallenbeck, P. J. Reed
