@@ -9,9 +9,9 @@ catkin_package(
   LIBRARIES ${PROJECT_NAME} ${Boost_LIBRARIES}
 )
 include_directories(
+  include
   ${catkin_INCLUDE_DIRS}
   ${Boost_INCLUDE_DIRS}
-  include
 )
 
 add_library(${PROJECT_NAME}
