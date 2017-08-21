@@ -2,6 +2,11 @@
 Changelog for package lusb
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Prioritize the local include folder (there were issues with catkin workspace overlays)
+* Contributors: Kevin Hallenbeck
+
 1.0.8 (2017-04-25)
 ------------------
 * Updated package.xml format to version 2
