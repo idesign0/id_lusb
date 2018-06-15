@@ -2,8 +2,8 @@
 Changelog for package lusb
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+1.0.10 (2018-06-15)
+-------------------
 * Added function to list devices using the class variables for VID and PID
 * Contributors: Kevin Hallenbeck
 
