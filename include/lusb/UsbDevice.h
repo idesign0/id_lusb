@@ -109,6 +109,7 @@ public:
     };
   };
   static void listDevices(uint16_t vid, uint16_t pid, std::vector<Location> &list);
+  void listDevices(std::vector<Location> &list) const;
 
   void setDevceIds(uint16_t vid, uint16_t pid, uint8_t mi);
   bool open(const Location &location = Location());

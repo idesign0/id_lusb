@@ -170,6 +170,11 @@ void UsbDevice::listDevices(uint16_t vid, uint16_t pid, std::vector<Location> &v
   libusb_exit(ctx);
 }
 
+void UsbDevice::listDevices(std::vector<Location> &vec) const
+{
+  listDevices(vid_, pid_, vec);
+}
+
 bool UsbDevice::open(const Location &location)
 {
   closeDevice();
