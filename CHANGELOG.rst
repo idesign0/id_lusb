@@ -2,6 +2,11 @@
 Changelog for package lusb
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Added function to list devices using the class variables for VID and PID
+* Contributors: Kevin Hallenbeck
+
 1.0.9 (2017-08-21)
 ------------------
 * Prioritize the local include folder (there were issues with catkin workspace overlays)
