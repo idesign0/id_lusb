@@ -148,8 +148,7 @@ void UsbDevice::setDevceIds(uint16_t vid, uint16_t pid, uint8_t mi)
 
 void UsbDevice::listDevices(uint16_t vid, uint16_t pid, std::vector<Location> &vec)
 {
-  std::vector<UsbIds> ids;
-  ids.push_back(UsbIds(vid, pid));
+  const std::vector<UsbIds> ids(1, UsbIds(vid, pid));
   listDevices(ids, vec);
 }
 
