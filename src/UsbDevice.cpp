@@ -99,7 +99,11 @@ void UsbDevice::setDebugLevel(uint8_t level)
   if (level > LIBUSB_LOG_LEVEL_DEBUG) {
     level = LIBUSB_LOG_LEVEL_DEBUG;
   }
+#if LIBUSB_API_VERSION >= 0x01000107
+  libusb_set_option(ctx_, LIBUSB_OPTION_LOG_LEVEL, level);
+#else
   libusb_set_debug(ctx_, level);
+#endif
 }
 
 void UsbDevice::init()
@@ -112,7 +116,11 @@ void UsbDevice::init()
   memset(interrupt_threads_enable_, 0x00, sizeof(interrupt_threads_enable_));
   ctx_ = NULL;
   libusb_init(&ctx_);
+#if LIBUSB_API_VERSION >= 0x01000107
+  libusb_set_option(ctx_, LIBUSB_OPTION_LOG_LEVEL, LIBUSB_LOG_LEVEL_NONE);
+#else
   libusb_set_debug(ctx_, LIBUSB_LOG_LEVEL_NONE);
+#endif
 }
 
 UsbDevice::UsbDevice(uint16_t vid, uint16_t pid, uint8_t mi)
@@ -158,7 +166,11 @@ void UsbDevice::listDevices(const std::vector<UsbIds> &ids, std::vector<Location
 
   libusb_context *ctx = NULL;
   libusb_init(&ctx);
+#if LIBUSB_API_VERSION >= 0x01000107
+  libusb_set_option(ctx, LIBUSB_OPTION_LOG_LEVEL, LIBUSB_LOG_LEVEL_NONE);
+#else
   libusb_set_debug(ctx, LIBUSB_LOG_LEVEL_NONE);
+#endif
 
   libusb_device **list;
   ssize_t cnt = libusb_get_device_list(ctx, &list);
