@@ -363,7 +363,7 @@ void UsbDevice::stopInterruptReadThread(unsigned char endpoint)
     interrupt_threads_[endpoint].join();
   }
 }
-void UsbDevice::startinterruptReadThread(Callback callback, unsigned char endpoint)
+void UsbDevice::startInterruptReadThread(Callback callback, unsigned char endpoint)
 {
   endpoint &= 0x7F;
   stopBulkReadThread(endpoint);

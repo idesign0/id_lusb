@@ -137,7 +137,7 @@ public:
   typedef boost::function<void(const void *data, int size)> Callback;
   void startBulkReadThread(Callback callback, unsigned char endpoint);
   void stopBulkReadThread(unsigned char endpoint);
-  void startinterruptReadThread(Callback callback, unsigned char endpoint);
+  void startInterruptReadThread(Callback callback, unsigned char endpoint);
   void stopInterruptReadThread(unsigned char endpoint);
 
   bool throw_errors_;
