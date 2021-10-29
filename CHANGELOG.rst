@@ -2,8 +2,8 @@
 Changelog for package lusb
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+1.1.1 (2021-10-29)
+------------------
 * Use pkg_check_modules() to find libusb
 * Fix startInterruptReadThread() function name
 * Increase CMake minimum version to 3.0.2 to avoid warning about CMP0048
