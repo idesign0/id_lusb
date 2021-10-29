@@ -3,6 +3,8 @@ project(lusb)
 
 find_package(catkin REQUIRED)
 find_package(Boost REQUIRED COMPONENTS thread system)
+find_package(PkgConfig)
+pkg_check_modules(libusb REQUIRED libusb-1.0)
 
 catkin_package(
   INCLUDE_DIRS include ${Boost_INCLUDE_DIRS}
@@ -20,7 +22,7 @@ add_library(${PROJECT_NAME}
 target_link_libraries(${PROJECT_NAME}
   ${catkin_LIBRARIES}
   ${Boost_LIBRARIES}
-  usb-1.0
+  ${libusb_LIBRARIES}
 )
 
 install(TARGETS ${PROJECT_NAME}
