@@ -2,6 +2,16 @@
 Changelog for package lusb
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Use pkg_check_modules() to find libusb
+* Fix startInterruptReadThread() function name
+* Increase CMake minimum version to 3.0.2 to avoid warning about CMP0048
+  http://wiki.ros.org/noetic/Migration#Increase_required_CMake_version_to_avoid_author_warning
+* Migrate deprecated libusb_set_debug() function to libusb_set_option()
+  Handle different libusb versions
+* Contributors: Kevin Hallenbeck, Michael Lohrer
+
 1.1.0 (2018-10-17)
 ------------------
 * Added support for list of USB IDs (VID and PID)
