@@ -32,8 +32,10 @@
  *  POSSIBILITY OF SUCH DAMAGE.
  *********************************************************************/
 
-#include "lusb/UsbDevice.h"
+#include "lusb/UsbDevice.hpp"
+
 #include <libusb-1.0/libusb.h>
+#include <cstring>
 
 using namespace std;
 
@@ -112,8 +114,8 @@ void UsbDevice::init()
   location_ = Location();
   libusb_handle_ = NULL;
   throw_errors_ = false;
-  memset(bulk_threads_enable_, 0x00, sizeof(bulk_threads_enable_));
-  memset(interrupt_threads_enable_, 0x00, sizeof(interrupt_threads_enable_));
+  std::memset(bulk_threads_enable_, 0x00, sizeof(bulk_threads_enable_));
+  std::memset(interrupt_threads_enable_, 0x00, sizeof(interrupt_threads_enable_));
   ctx_ = NULL;
   libusb_init(&ctx_);
 #if LIBUSB_API_VERSION >= 0x01000107
@@ -352,7 +354,7 @@ void UsbDevice::startBulkReadThread(Callback callback, unsigned char endpoint)
   endpoint &= 0x7F;
   stopBulkReadThread(endpoint);
   bulk_threads_enable_[endpoint] = true;
-  bulk_threads_[endpoint] = boost::thread(&UsbDevice::bulkReadThread, this, callback, endpoint);
+  bulk_threads_[endpoint] = std::thread(&UsbDevice::bulkReadThread, this, callback, endpoint);
 }
 void UsbDevice::stopInterruptReadThread(unsigned char endpoint)
 {
@@ -368,7 +370,7 @@ void UsbDevice::startInterruptReadThread(Callback callback, unsigned char endpoi
   endpoint &= 0x7F;
   stopBulkReadThread(endpoint);
   interrupt_threads_enable_[endpoint] = true;
-  interrupt_threads_[endpoint] = boost::thread(&UsbDevice::interruptReadThread, this, callback, endpoint);
+  interrupt_threads_[endpoint] = std::thread(&UsbDevice::interruptReadThread, this, callback, endpoint);
 }
 
 } //namespace lusb
