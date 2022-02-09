@@ -10,15 +10,14 @@ if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
   add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
 
-find_package(ament_cmake_ros REQUIRED)
+find_package(ament_cmake REQUIRED)
 find_package(PkgConfig)
 pkg_check_modules(libusb REQUIRED libusb-1.0)
 
 add_library(${PROJECT_NAME} SHARED
-  "src/UsbDevice.cpp"
+  src/UsbDevice.cpp
 )
-target_include_directories(
-  ${PROJECT_NAME} PUBLIC
+target_include_directories(${PROJECT_NAME} PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include>
 )
@@ -26,15 +25,18 @@ target_link_libraries(${PROJECT_NAME}
   ${libusb_LIBRARIES}
 )
 ament_export_targets(${PROJECT_NAME}_targets HAS_LIBRARY_TARGET)
+
 install(
   TARGETS ${PROJECT_NAME}
   EXPORT ${PROJECT_NAME}_targets
   LIBRARY DESTINATION lib
   ARCHIVE DESTINATION lib
   RUNTIME DESTINATION bin
-  INCLUDES DESTINATION include
 )
-install(DIRECTORY include/
-  DESTINATION include
+install(DIRECTORY include/${PROJECT_NAME}/
+  DESTINATION include/${PROJECT_NAME}
 )
+
+ament_export_include_directories(include)
+ament_export_libraries(${PROJECT_NAME})
 ament_package()
