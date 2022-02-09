@@ -26,6 +26,20 @@ target_link_libraries(${PROJECT_NAME}
 )
 ament_export_targets(${PROJECT_NAME}_targets HAS_LIBRARY_TARGET)
 
+add_executable(example
+  src/example.cpp
+)
+target_include_directories(example PUBLIC
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+  $<INSTALL_INTERFACE:include>
+)
+target_link_libraries(example
+  ${PROJECT_NAME}
+)
+
+#install(TARGETS example
+#  DESTINATION lib/${PROJECT_NAME}
+#)
 install(
   TARGETS ${PROJECT_NAME}
   EXPORT ${PROJECT_NAME}_targets
