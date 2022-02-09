@@ -2,8 +2,8 @@
 Changelog for package lusb
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+2.0.1 (2022-02-09)
+------------------
 * Add README and example
 * Fix cmake problems and update for best practices
 * Add pkg-config build dependency
