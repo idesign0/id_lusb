@@ -2,6 +2,13 @@
 Changelog for package lusb
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Add README and example
+* Fix cmake problems and update for best practices
+* Add pkg-config build dependency
+* Contributors: Kevin Hallenbeck
+
 2.0.0 (2021-10-29)
 ------------------
 * Initial ROS2 release
