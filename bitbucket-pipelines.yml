@@ -6,7 +6,7 @@ pipelines:
           image: ros:foxy
           script:
             - mkdir -p /tmp/src/repo && mv `pwd`/* /tmp/src/repo && mv /tmp/src `pwd`  # Move everything into the src directory
-            - source `find /opt/ros -name setup.bash | sort | tail -1` && echo $ROS_DISTRO # Source ROS environment
+            - source `find /opt/ros -maxdepth 2 -name setup.bash | sort | head -1` && echo $ROS_DISTRO # Source ROS environment
             - apt update && rosdep install --from-paths src --ignore-src -y # Install dependencies missing from the docker image
             - colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
             - colcon test
@@ -16,7 +16,7 @@ pipelines:
           image: ros:humble
           script:
             - mkdir -p /tmp/src/repo && mv `pwd`/* /tmp/src/repo && mv /tmp/src `pwd`  # Move everything into the src directory
-            - source `find /opt/ros -name setup.bash | sort | tail -1` && echo $ROS_DISTRO # Source ROS environment
+            - source `find /opt/ros -maxdepth 2 -name setup.bash | sort | head -1` && echo $ROS_DISTRO # Source ROS environment
             - apt update && rosdep install --from-paths src --ignore-src -y # Install dependencies missing from the docker image
             - colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
             - colcon test
