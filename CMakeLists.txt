@@ -12,7 +12,11 @@ endif()
 
 find_package(ament_cmake REQUIRED)
 find_package(PkgConfig)
-pkg_check_modules(libusb REQUIRED libusb-1.0)
+# IMPORTED_TARGET, because ${libusb_LIBRARIES} is just "usb-1.0": the -L that pkg-config
+# reports alongside it is in ${libusb_LIBRARY_DIRS} and is lost, so the link fails wherever
+# libusb is not in a default linker directory ("ld: library 'usb-1.0' not found").
+# PkgConfig::libusb carries the include paths, library directories and flags together.
+pkg_check_modules(libusb REQUIRED IMPORTED_TARGET libusb-1.0)
 
 add_library(${PROJECT_NAME} SHARED
   src/UsbDevice.cpp
@@ -22,7 +26,7 @@ target_include_directories(${PROJECT_NAME} PUBLIC
   $<INSTALL_INTERFACE:include>
 )
 target_link_libraries(${PROJECT_NAME}
-  ${libusb_LIBRARIES}
+  PkgConfig::libusb
 )
 ament_export_targets(${PROJECT_NAME}_targets HAS_LIBRARY_TARGET)
 
