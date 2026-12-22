@@ -25,8 +25,18 @@ target_include_directories(${PROJECT_NAME} PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include>
 )
+# PkgConfig::libusb is created by pkg_check_modules() in THIS project's scope only, so exporting it
+# in lusb::lusb's link interface leaves consumers with
+#   The link interface of target "lusb::lusb" contains: PkgConfig::libusb
+#   but the target was not found
+# which is how dataspeed_can_usb failed. ${libusb_LINK_LIBRARIES} holds absolute paths, which survive
+# the export, and the include directories are passed on as well because include/lusb/UsbDevice.hpp
+# uses libusb types in its own declarations.
 target_link_libraries(${PROJECT_NAME}
-  PkgConfig::libusb
+  PUBLIC ${libusb_LINK_LIBRARIES}
+)
+target_include_directories(${PROJECT_NAME} SYSTEM PUBLIC
+  ${libusb_INCLUDE_DIRS}
 )
 ament_export_targets(${PROJECT_NAME}_targets HAS_LIBRARY_TARGET)
 
